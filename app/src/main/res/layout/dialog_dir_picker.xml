@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/dp_hint"
+        android:textSize="@dimen/text_small"
+        android:textColor="?attr/appSub" />
+
+    <EditText
+        android:id="@+id/dp_path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:layout_marginTop="8dp"
+        android:singleLine="false"
+        android:maxLines="3"
+        android:ellipsize="none"
+        android:gravity="start"
+        android:textSize="@dimen/text_normal"
+        android:textColor="?attr/appFg"
+        android:textColorHint="?attr/appSub"
+        android:background="?attr/appPanel"
+        android:padding="10dp" />
+
+    <ListView
+        android:id="@+id/dp_list"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:layout_marginTop="8dp"
+        android:background="?attr/appPanel"
+        android:cacheColorHint="?attr/appBg" />
+</LinearLayout>

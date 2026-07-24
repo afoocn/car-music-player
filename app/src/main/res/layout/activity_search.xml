@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/appBg"
+    android:padding="@dimen/padding_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="12dp">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/BackButton"
+            android:layout_marginEnd="12dp"
+            android:text="@string/btn_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_search"
+            android:textSize="@dimen/text_big"
+            android:textStyle="bold"
+            android:textColor="?attr/appAccent" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/et_search"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:hint="@string/search_hint"
+            android:textSize="@dimen/text_normal"
+            android:textColor="?attr/appFg"
+            android:textColorHint="?attr/appSub"
+            android:singleLine="true"
+            android:background="?attr/appPanel"
+            android:padding="16dp" />
+
+        <Button
+            android:id="@+id/btn_search_go"
+            style="@style/BigButton"
+            android:layout_width="160dp"
+            android:layout_marginStart="12dp"
+            android:text="@string/btn_search" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/pb_search"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="20dp" />
+
+    <TextView
+        android:id="@+id/tv_search_empty"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/empty"
+        android:textSize="@dimen/text_normal"
+        android:textColor="?attr/appSub"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        android:layout_marginTop="20dp" />
+
+    <ListView
+        android:id="@+id/lv_search"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="16dp"
+        android:cacheColorHint="?attr/appBg"
+        android:divider="?attr/appPanel"
+        android:dividerHeight="1dp" />
+</LinearLayout>

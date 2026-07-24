@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="?attr/appBg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/padding_screen">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btn_back"
+                style="@style/BackButton"
+                android:layout_marginEnd="12dp"
+                android:text="@string/btn_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mini_config_title"
+                android:textSize="@dimen/text_big"
+                android:textStyle="bold"
+                android:textColor="?attr/appAccent" />
+        </LinearLayout>
+
+        <!-- 预览卡片：模拟迷你播放条的歌曲名 / 歌手 / 大字号歌词 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="?attr/appPanel"
+            android:padding="14dp"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mini_lyric_preview"
+                android:textSize="@dimen/text_small"
+                android:textColor="?attr/appSub" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mini_lyric_preview_name"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold"
+                android:textColor="?attr/appFg"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/mini_lyric_preview_artist"
+                android:textSize="@dimen/text_small"
+                android:textColor="?attr/appSub"
+                android:singleLine="true"
+                android:ellipsize="end"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/preview_lyric"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mini_lyric_preview_text"
+                android:textSize="@dimen/text_big"
+                android:textColor="?attr/appSub"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <!-- 歌词字号 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mini_lyric_size"
+            android:textSize="@dimen/text_normal"
+            android:textStyle="bold"
+            android:textColor="?attr/appFg"
+            android:layout_marginTop="20dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="8dp">
+
+            <SeekBar
+                android:id="@+id/sb_size"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="20"
+                android:progress="6" />
+
+            <TextView
+                android:id="@+id/tv_size"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:minWidth="56dp"
+                android:gravity="end"
+                android:textSize="@dimen/text_normal"
+                android:textColor="?attr/appFg" />
+        </LinearLayout>
+
+        <!-- 歌词颜色 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mini_lyric_color"
+            android:textSize="@dimen/text_normal"
+            android:textStyle="bold"
+            android:textColor="?attr/appFg"
+            android:layout_marginTop="20dp" />
+
+        <TextView
+            android:id="@+id/tv_color_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_small"
+            android:textColor="?attr/appSub"
+            android:layout_marginTop="4dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/ll_colors"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- 底部留白，保证色板下方也能滚动到 -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+    </LinearLayout>
+</ScrollView>

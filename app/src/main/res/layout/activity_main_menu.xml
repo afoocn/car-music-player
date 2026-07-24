@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/appBg">
+
+    <!-- 中部：左导航 + 右内容 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <!-- 左侧功能导航 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.28"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- 顶部三个图标按钮（退出 / 主题 / 通用） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_top_pill"
+                android:padding="4dp"
+                android:gravity="center">
+
+                <ImageButton
+                    android:id="@+id/btn_exit"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:src="@drawable/ic_close"
+                    android:tint="?attr/appFg"
+                    android:scaleType="centerInside" />
+
+                <!-- 账号：登录后显示网易云昵称；未登录显示「登录」并可点击进入登录页 -->
+                <TextView
+                    android:id="@+id/tv_account"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:textSize="@dimen/text_small"
+                    android:textStyle="bold"
+                    android:textColor="?attr/appFg"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:text="@string/nav_login" />
+
+                <!-- 本机 WIFI 状态：图标展示是否已连接（带斜杠=未连接）；点击打开系统 WIFI 设置。
+                     显示尺寸相对「缩小一半」再增大 15%（内容 20dp→24dp，padding 8dp），颜色统一用主题前景色，
+                     与左侧「退出 APP」图标（ic_close）一致大小和颜色。 -->
+                <ImageButton
+                    android:id="@+id/img_wifi"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_wifi"
+                    android:scaleType="centerInside"
+                    android:contentDescription="@string/wifi_desc" />
+            </LinearLayout>
+
+            <!-- 导航项 -->
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="18dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/nav_current"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_circle_green">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_music_note" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/nav_current"
+                            android:textSize="@dimen/text_normal"
+                            android:textColor="?attr/appFg" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/nav_mine"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_circle_red">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_album" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/nav_mine"
+                            android:textSize="@dimen/text_normal"
+                            android:textColor="?attr/appFg" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/nav_recommend"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_circle_orange">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_artist" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/nav_recommend"
+                            android:textSize="@dimen/text_normal"
+                            android:textColor="?attr/appFg" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/nav_local"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_circle_blue">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_folder" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/nav_local"
+                            android:textSize="@dimen/text_normal"
+                            android:textColor="?attr/appFg" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/nav_liked"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_circle_red">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_heart" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/nav_liked"
+                            android:textSize="@dimen/text_normal"
+                            android:textColor="?attr/appFg" />
+                    </LinearLayout>
+
+                    <!-- 登录 / 退出登录：与导航一起滚动 -->
+                    <LinearLayout
+                        android:id="@+id/nav_login"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_circle_gray">
+
+                            <ImageView
+                                android:id="@+id/nav_login_icon"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_login" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:id="@+id/nav_login_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/nav_login"
+                            android:textSize="@dimen/text_normal"
+                            android:textColor="?attr/appFg" />
+                    </LinearLayout>
+
+                    <!-- 设置：放在「退出登录」下面 -->
+                    <LinearLayout
+                        android:id="@+id/nav_settings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="8dp"
+                        android:layout_marginTop="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <FrameLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/bg_circle_gray">
+
+                            <ImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_equalizer" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:text="@string/nav_settings"
+                            android:textSize="@dimen/text_normal"
+                            android:textColor="?attr/appFg" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- 右侧内容区 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="0.72"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- 标题栏 -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/right_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_toStartOf="@id/btn_main_search"
+                    android:textSize="@dimen/text_huge"
+                    android:textStyle="bold"
+                    android:textColor="?attr/appFg"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="@string/title_current" />
+
+                <ImageButton
+                    android:id="@+id/btn_main_search"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:src="@drawable/ic_search"
+                    android:tint="?attr/appFg"
+                    android:scaleType="centerInside" />
+            </RelativeLayout>
+
+            <!-- 当前播放列表统计 -->
+            <LinearLayout
+                android:id="@+id/queue_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_shuffle"
+                    android:tint="?attr/appSub" />
+
+                <TextView
+                    android:id="@+id/queue_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:textSize="@dimen/text_small"
+                    android:textColor="?attr/appSub" />
+            </LinearLayout>
+
+            <!-- 搜索栏（仅搜索模式可见） -->
+            <LinearLayout
+                android:id="@+id/search_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="12dp"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_main_search"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_button"
+                    android:textColor="?attr/appFg"
+                    android:textSize="@dimen/text_normal"
+                    android:hint="@string/search_hint"
+                    android:textColorHint="?attr/appSub"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:singleLine="true" />
+
+                <ImageButton
+                    android:id="@+id/btn_main_search_go"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/bg_button_accent"
+                    android:src="@drawable/ic_search"
+                    android:tint="#FFFFFF"
+                    android:scaleType="centerInside" />
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/right_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="10dp"
+                android:cacheColorHint="#00000000"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="6dp" />
+
+            <!-- 本地红心工具条（仅红心模式可见）：数量 + 一键清除 -->
+            <LinearLayout
+                android:id="@+id/liked_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/liked_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="@dimen/text_small"
+                    android:textColor="?attr/appSub" />
+
+                <Button
+                    android:id="@+id/btn_liked_clear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_button_accent"
+                    android:text="@string/liked_clear"
+                    android:textColor="?attr/appFg"
+                    android:textSize="@dimen/text_small"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/right_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/right_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:visibility="gone"
+                android:textSize="@dimen/text_normal"
+                android:textColor="?attr/appSub"
+                android:text="@string/empty" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 底部迷你播放器 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="?attr/appPanel"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:elevation="4dp">
+
+        <ImageView
+            android:id="@+id/mini_cover"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:scaleType="centerCrop"
+            android:background="@drawable/bg_cover_round"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- 信息区：左侧「歌曲名 + 歌手」竖排，右侧横向大长条歌词（位于封面与播放按钮之间） -->
+        <LinearLayout
+            android:id="@+id/mini_info"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <!-- 歌曲名 + 歌手（竖排，占小比例） -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/mini_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_normal"
+                    android:textStyle="bold"
+                    android:textColor="?attr/appFg"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="@string/mini_hint" />
+
+                <TextView
+                    android:id="@+id/mini_artist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textSize="@dimen/text_small"
+                    android:textColor="?attr/appSub"
+                    android:singleLine="true"
+                    android:ellipsize="end"
+                    android:text="" />
+            </LinearLayout>
+
+            <!-- 横向大长条歌词（单行滚动，字号/颜色可在「设置 → 主页播放条配置」里调整）。
+                 去掉 focusableInTouchMode，避免歌词抢占触摸焦点导致整条手势失效；
+                 滚动靠代码 setSelected(true) 触发。 -->
+            <TextView
+                android:id="@+id/mini_lyric"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="5"
+                android:layout_marginStart="14dp"
+                android:textSize="@dimen/text_big"
+                android:textColor="?attr/appSub"
+                android:singleLine="true"
+                android:ellipsize="marquee"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:text="" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/mini_play"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_mini_play"
+            android:scaleType="centerInside" />
+
+        <ImageButton
+            android:id="@+id/mini_queue"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="8dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:src="@drawable/ic_mini_playlist"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+</LinearLayout>

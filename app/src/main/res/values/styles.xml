@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 基础主题：浅色、无标题栏 -->
+    <style name="AppTheme" parent="android:Theme.Holo.Light">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:textColor">@color/fg</item>
+        <item name="appBg">@color/bg</item>
+        <item name="appPanel">@color/panel</item>
+        <item name="appFg">@color/fg</item>
+        <item name="appSub">@color/sub</item>
+        <item name="appAccent">@color/accent</item>
+    </style>
+
+    <!-- 主题：默认（红） -->
+    <style name="ThemeRed" parent="AppTheme">
+        <item name="appBg">#F5F5F5</item>
+        <item name="appPanel">#FFFFFF</item>
+        <item name="appFg">#212121</item>
+        <item name="appSub">#757575</item>
+        <item name="appAccent">#E60026</item>
+        <item name="android:windowBackground">?attr/appBg</item>
+        <item name="android:colorBackground">?attr/appBg</item>
+        <item name="android:textColor">?attr/appFg</item>
+    </style>
+
+    <!-- 主题：蓝 -->
+    <style name="ThemeBlue" parent="AppTheme">
+        <item name="appBg">#F5F7FA</item>
+        <item name="appPanel">#FFFFFF</item>
+        <item name="appFg">#212121</item>
+        <item name="appSub">#757575</item>
+        <item name="appAccent">#2E8BFF</item>
+        <item name="android:windowBackground">?attr/appBg</item>
+        <item name="android:colorBackground">?attr/appBg</item>
+        <item name="android:textColor">?attr/appFg</item>
+    </style>
+
+    <!-- 主题：绿 -->
+    <style name="ThemeGreen" parent="AppTheme">
+        <item name="appBg">#F5FAF7</item>
+        <item name="appPanel">#FFFFFF</item>
+        <item name="appFg">#212121</item>
+        <item name="appSub">#757575</item>
+        <item name="appAccent">#1DB954</item>
+        <item name="android:windowBackground">?attr/appBg</item>
+        <item name="android:colorBackground">?attr/appBg</item>
+        <item name="android:textColor">?attr/appFg</item>
+    </style>
+
+    <!-- 主题：紫 -->
+    <style name="ThemePurple" parent="AppTheme">
+        <item name="appBg">#F8F5FA</item>
+        <item name="appPanel">#FFFFFF</item>
+        <item name="appFg">#212121</item>
+        <item name="appSub">#757575</item>
+        <item name="appAccent">#8A4FFF</item>
+        <item name="android:windowBackground">?attr/appBg</item>
+        <item name="android:colorBackground">?attr/appBg</item>
+        <item name="android:textColor">?attr/appFg</item>
+    </style>
+
+    <!-- 主题：橙 -->
+    <style name="ThemeOrange" parent="AppTheme">
+        <item name="appBg">#FAF7F5</item>
+        <item name="appPanel">#FFFFFF</item>
+        <item name="appFg">#212121</item>
+        <item name="appSub">#757575</item>
+        <item name="appAccent">#FF8C1A</item>
+        <item name="android:windowBackground">?attr/appBg</item>
+        <item name="android:colorBackground">?attr/appBg</item>
+        <item name="android:textColor">?attr/appFg</item>
+    </style>
+
+    <!-- ===== 深色主题（DarkAppTheme 基于 Holo 暗色） ===== -->
+    <style name="DarkAppTheme" parent="android:Theme.Holo">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">#121212</item>
+        <item name="android:colorBackground">#121212</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="appBg">#121212</item>
+        <item name="appPanel">#1E1E1E</item>
+        <item name="appFg">#FFFFFF</item>
+        <item name="appSub">#AAAAAA</item>
+        <item name="appAccent">#E60026</item>
+    </style>
+
+    <style name="ThemeRedDark" parent="DarkAppTheme">
+        <item name="appAccent">#E60026</item>
+    </style>
+    <style name="ThemeBlueDark" parent="DarkAppTheme">
+        <item name="appAccent">#4DA3FF</item>
+    </style>
+    <style name="ThemeGreenDark" parent="DarkAppTheme">
+        <item name="appAccent">#1DB954</item>
+    </style>
+    <style name="ThemePurpleDark" parent="DarkAppTheme">
+        <item name="appAccent">#A974FF</item>
+    </style>
+    <style name="ThemeOrangeDark" parent="DarkAppTheme">
+        <item name="appAccent">#FF8C1A</item>
+    </style>
+
+    <!-- 以下按钮样式供其他子界面继续使用 -->
+    <style name="BigButton">
+        <item name="android:layout_height">44dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/appFg</item>
+        <item name="android:background">@drawable/bg_button_accent</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="SmallButton">
+        <item name="android:layout_height">36dp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/appFg</item>
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="BackButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">72dp</item>
+        <item name="android:paddingLeft">18dp</item>
+        <item name="android:paddingRight">18dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/appFg</item>
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="NavButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/appFg</item>
+        <item name="android:background">@drawable/bg_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+
+    <style name="CircleButton">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/appFg</item>
+        <item name="android:background">@drawable/bg_circle_button</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="CircleAccentButton">
+        <item name="android:layout_width">68dp</item>
+        <item name="android:layout_height">68dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/appFg</item>
+        <item name="android:background">@drawable/bg_circle_accent</item>
+        <item name="android:gravity">center</item>
+    </style>
+</resources>

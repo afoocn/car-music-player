@@ -1,0 +1,30 @@
+# ===== 构建产物 =====
+*.apk
+*.aar
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+out/
+build/
+.gradle/
+
+# ===== 本地配置 / 签名密钥（绝不可提交）=====
+# local.properties 含 keystore 明文密码；carmusic-release.keystore 是 App 签名密钥
+local.properties
+app/carmusic-release.keystore
+*.jks
+*.keystore
+
+# ===== IDE / 编辑器 =====
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+
+# ===== 杂项 =====
+*.log
+.DS_Store
+.workbuddy/

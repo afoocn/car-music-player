@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 封面圆角占位背景：用中性半透明黑（约 12% 黑），而非写死的浅灰 #E0E0E0。
+     原因：迷你播放条封面 mini_cover 在「无封面」时露出此背景；浅色模式下浅灰能融入浅背景，
+     但暗色模式下深色面板会把它衬托成明显的浅色块（用户反馈的「左侧白色点点」）。
+     半透明黑在深色背景上只是略深一点点、自然融入，在浅色背景上也是淡灰占位，两主题都协调。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#20000000" />
+    <corners android:radius="8dp" />
+</shape>

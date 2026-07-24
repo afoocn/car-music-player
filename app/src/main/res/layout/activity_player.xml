@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 模糊封面背景 -->
+    <ImageView
+        android:id="@+id/player_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:background="?attr/appBg" />
+
+    <!-- 暗化遮罩，保证文字可读（进一步降低黑度到 65%，让模糊背景更亮） -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#A6000000" />
+
+    <!-- 前景内容 -->
+    <LinearLayout
+        android:id="@+id/player_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:padding="24dp"
+        android:gravity="center_vertical">
+
+        <!-- 左侧封面区（支持左右滑切歌） -->
+        <com.luanming.carmusic.view.SwipeFrameLayout
+            android:id="@+id/cover_area"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="28dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <com.luanming.carmusic.view.RoundedImageView
+                    android:id="@+id/player_cover"
+                    android:layout_width="260dp"
+                    android:layout_height="260dp"
+                    android:scaleType="centerCrop"
+                    android:background="#20FFFFFF" />
+
+                <TextView
+                    android:id="@+id/player_lyric_preview"
+                    android:layout_width="260dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center"
+                    android:textSize="@dimen/text_small"
+                    android:textColor="#CCFFFFFF"
+                    android:singleLine="true"
+                    android:ellipsize="end" />
+            </LinearLayout>
+        </com.luanming.carmusic.view.SwipeFrameLayout>
+
+        <!-- 右侧控制/歌词区（支持左滑歌词 / 右滑返回） -->
+        <com.luanming.carmusic.view.SwipeFrameLayout
+            android:id="@+id/right_area"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <!-- 控制区 -->
+            <LinearLayout
+                android:id="@+id/control_area"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:gravity="center_vertical"
+                android:padding="12dp">
+
+                <!-- 标题行 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/player_name"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textSize="@dimen/text_huge"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:singleLine="true"
+                        android:ellipsize="end" />
+
+                    <ImageButton
+                        android:id="@+id/player_like"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_heart"
+                        android:contentDescription="@string/btn_like"
+                        android:scaleType="centerInside" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/player_artist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="#DDFFFFFF"
+                    android:layout_marginTop="8dp"
+                    android:singleLine="true"
+                    android:ellipsize="end" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="28dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/player_time_cur"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0:00"
+                        android:textSize="@dimen/text_small"
+                        android:textColor="#CCFFFFFF" />
+
+                    <SeekBar
+                        android:id="@+id/player_seek"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:thumbOffset="6dp"
+                        android:progressDrawable="@drawable/seekbar_player"
+                        android:thumb="@drawable/seekbar_thumb"
+                        android:maxHeight="3dp"
+                        android:minHeight="3dp" />
+
+                    <TextView
+                        android:id="@+id/player_time_dur"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0:00"
+                        android:textSize="@dimen/text_small"
+                        android:textColor="#CCFFFFFF" />
+                </LinearLayout>
+
+                <!-- 主控制：上一首 / 播放暂停 / 下一首（居中对齐） -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="32dp"
+                    android:gravity="center">
+
+                    <ImageButton
+                        android:id="@+id/player_prev"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_prev"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/player_play"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginEnd="24dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_pause"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/player_next"
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_next"
+                        android:scaleType="centerInside" />
+                </LinearLayout>
+
+                <!-- 副控制：模式 / 定时 / 可视化 / 列表 / 更多 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="32dp"
+                    android:gravity="center_vertical">
+
+                    <ImageButton
+                        android:id="@+id/player_mode"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_loop"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/player_timer"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_timer"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/player_visualizer"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_equalizer"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/player_queue"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_playlist"
+                        android:scaleType="centerInside" />
+
+                    <ImageButton
+                        android:id="@+id/player_more"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:src="@drawable/ic_more"
+                        android:scaleType="centerInside" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 歌词区 -->
+            <LinearLayout
+                android:id="@+id/lyric_panel"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:padding="12dp">
+
+                <!-- 歌词状态（加载中 / 暂无歌词），位于顶部 -->
+                <TextView
+                    android:id="@+id/lyric_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/text_normal" />
+
+                <!-- 歌词滚动区：占满中间，顶部与左侧封面图顶部平齐（由代码设置 paddingTop） -->
+                <com.luanming.carmusic.view.LyricScrollView
+                    android:id="@+id/sv_lyric"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <LinearLayout
+                        android:id="@+id/ll_lyric"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="0dp" />
+                </com.luanming.carmusic.view.LyricScrollView>
+
+                <!-- 字号调节：右下角 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="end"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/lyric_smaller"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:gravity="center"
+                        android:text="A-"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="?android:attr/selectableItemBackground" />
+
+                    <TextView
+                        android:id="@+id/lyric_bigger"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:gravity="center"
+                        android:text="A+"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="?android:attr/selectableItemBackground" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.luanming.carmusic.view.SwipeFrameLayout>
+    </LinearLayout>
+
+</FrameLayout>

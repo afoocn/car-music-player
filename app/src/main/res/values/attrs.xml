@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 可由主题切换的应用颜色 -->
+    <attr name="appBg" format="color" />
+    <attr name="appPanel" format="color" />
+    <attr name="appFg" format="color" />
+    <attr name="appSub" format="color" />
+    <attr name="appAccent" format="color" />
+</resources>

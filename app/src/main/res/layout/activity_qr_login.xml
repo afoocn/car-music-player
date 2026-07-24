@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/appBg"
+    android:gravity="center"
+    android:padding="@dimen/padding_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/BackButton"
+            android:layout_marginEnd="12dp"
+            android:text="@string/btn_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="扫码登录"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="?attr/appAccent" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_qr_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="@dimen/text_normal"
+        android:textColor="?attr/appSub"
+        android:gravity="center"
+        android:layout_marginTop="10dp" />
+
+    <!-- wrap + max 限制尺寸，配合 fitCenter，确保小屏也不被裁剪 -->
+    <ImageView
+        android:id="@+id/iv_qr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="200dp"
+        android:maxHeight="200dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:background="#ffffff"
+        android:padding="8dp"
+        android:layout_marginTop="16dp" />
+
+    <Button
+        android:id="@+id/btn_qr_refresh"
+        style="@style/BigButton"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="?attr/appPanel"
+        android:text="@string/btn_qr_refresh" />
+
+    <!-- 网易云开启风控、第三方客户端扫码被拦截（8821 安全环境风险）时显示，引导改用 Cookie 登录 -->
+    <Button
+        android:id="@+id/btn_to_cookie"
+        style="@style/BigButton"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="?attr/appAccent"
+        android:textColor="#ffffff"
+        android:text="@string/btn_to_cookie"
+        android:visibility="gone" />
+</LinearLayout>

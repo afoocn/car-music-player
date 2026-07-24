@@ -1,0 +1,79 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+android {
+    namespace 'com.luanming.carmusic'
+    compileSdk 34
+    buildToolsVersion '34.0.0'
+    defaultConfig {
+        applicationId 'com.luanming.carmusic'
+        minSdk 17
+        targetSdk 22
+        versionCode 221
+        versionName '2.21'
+        ndk {
+            // 车机为 32 位 ARM (armeabi-v7a, Android 4.2)。只打包该 ABI 的 so：
+            // 同时含 arm64-v8a 会让 4.x 的 PackageManager 在多 ABI APK 上不提取 native 库，
+            // 运行期抛 UnsatisfiedLinkError(findLibrary returned null) 而闪退。
+            abiFilters 'armeabi-v7a'
+        }
+    }
+    // 安装包命名：car-music-player + 版本号
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            output.outputFileName = "car-music-player-${variant.versionName}.apk"
+        }
+    }
+    signingConfigs {
+        release {
+            def props = new Properties()
+            def lp = rootProject.file('local.properties')
+            if (lp.exists()) props.load(new FileInputStream(lp))
+            storeFile file(props.getProperty('RELEASE_STORE_FILE', 'carmusic-release.keystore'))
+            storePassword props.getProperty('RELEASE_STORE_PASSWORD', '')
+            keyAlias props.getProperty('RELEASE_KEY_ALIAS', 'carmusic')
+            keyPassword props.getProperty('RELEASE_KEY_PASSWORD', '')
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug { minifyEnabled false }
+    }
+    // 车机侧载自用 App，不通过 Google Play 分发，关闭 release lint 的强制失败
+    // （如 ExpiredTargetSdkVersion：targetSdk 22 为有意的 Android 4.2 兼容选择）
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+    // Android 4.2 要求 native 库以 STORED(不压缩) 方式打包：4.2 的 PackageManager
+    // 不支持解压"压缩的 .so"来提取到 /data/app-lib，压缩会导致运行期
+    // UnsatisfiedLinkError(findLibrary returned null) 闪退。
+    // useLegacyPackaging=false 让 AGP 把 .so 设为 STORED（不压缩）；4.2 会忽略
+    // extractNativeLibs 属性、用默认提取逻辑直接复制 STORED 的 .so 到 app-lib。
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+    // Conscrypt：自带 BoringSSL，让 Android 4.2 支持 TLS 1.2/1.3，实现无服务端直连
+    implementation 'org.conscrypt:conscrypt-android:2.5.2'
+    // 二维码生成（纯 Java 核心库，支持 minSdk 17）
+    // 注意：3.5.x 在 Encoder 类初始化时引用 java.nio.charset.StandardCharsets（API 19+ 才有），
+    // 在 Android 4.2(API 17) 上会抛 NoClassDefFoundError 导致生成二维码时崩溃。
+    // 降到 3.4.1（使用 Charset.forName，兼容 API 17）。
+    implementation 'com.google.zxing:core:3.4.1'
+}

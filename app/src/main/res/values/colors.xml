@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 默认浅色基调（与参考图一致） -->
+    <color name="bg">#F5F5F5</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="fg">#212121</color>
+    <color name="sub">#757575</color>
+    <color name="accent">#E60026</color>
+    <color name="accent_press">#B0001E</color>
+    <color name="divider">#E0E0E0</color>
+
+    <!-- 导航图标固定强调色（与参考图一致） -->
+    <color name="nav_song">#4CAF50</color>
+    <color name="nav_album">#FF5722</color>
+    <color name="nav_artist">#FF9800</color>
+    <color name="nav_folder">#2196F3</color>
+    <color name="nav_heart">#E60026</color>
+    <color name="nav_gray">#9E9E9E</color>
+</resources>

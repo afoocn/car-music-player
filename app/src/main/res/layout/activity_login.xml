@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/appBg"
+    android:gravity="center"
+    android:padding="@dimen/padding_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/BackButton"
+            android:layout_marginEnd="12dp"
+            android:text="@string/btn_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="登录网易云"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="?attr/appAccent" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="登录态只保存 cookie，不保存密码\n用于获取「我的歌单 / 推荐歌单」"
+        android:textSize="@dimen/text_normal"
+        android:textColor="?attr/appSub"
+        android:gravity="center"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:id="@+id/tv_login_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textSize="@dimen/text_small"
+        android:textColor="#ff5555"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/btn_qr_login"
+        style="@style/BigButton"
+        android:layout_width="match_parent"
+        android:layout_marginTop="20dp"
+        android:text="@string/btn_qr_login" />
+
+    <Button
+        android:id="@+id/btn_cookie_login"
+        style="@style/BigButton"
+        android:layout_width="match_parent"
+        android:layout_marginTop="12dp"
+        android:background="?attr/appPanel"
+        android:text="@string/btn_cookie_login" />
+</LinearLayout>

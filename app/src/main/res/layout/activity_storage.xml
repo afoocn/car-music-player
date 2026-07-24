@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/appBg"
+    android:padding="@dimen/padding_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/BackButton"
+            android:layout_marginEnd="12dp"
+            android:text="@string/btn_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/storage_title"
+            android:textSize="@dimen/text_big"
+            android:textStyle="bold"
+            android:textColor="?attr/appAccent" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 缓存目录 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/storage_cache_dir"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold"
+                android:textColor="?attr/appFg" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/storage_cache_dir_hint"
+                android:textSize="@dimen/text_small"
+                android:textColor="?attr/appSub" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <EditText
+                    android:id="@+id/et_cache_dir"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:hint="/storage/emulated/0/MusicCache"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="?attr/appFg"
+                    android:textColorHint="?attr/appSub"
+                    android:singleLine="true"
+                    android:background="?attr/appPanel"
+                    android:padding="12dp" />
+
+                <Button
+                    android:id="@+id/btn_cache_pick"
+                    style="@style/BigButton"
+                    android:layout_width="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/storage_choose_dir" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_cache_current"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="@dimen/text_small"
+                android:textColor="?attr/appSub" />
+
+            <!-- 清除缓存 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/storage_clear_cache"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold"
+                android:textColor="?attr/appFg" />
+
+            <TextView
+                android:id="@+id/tv_cache_size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textSize="@dimen/text_small"
+                android:textColor="?attr/appSub" />
+
+            <Button
+                android:id="@+id/btn_clear_cache"
+                style="@style/BigButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:text="@string/storage_clear_cache_btn" />
+
+            <!-- 封面与歌词存放位置 -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/storage_media_title"
+                android:textSize="@dimen/text_normal"
+                android:textStyle="bold"
+                android:textColor="?attr/appFg" />
+
+            <RadioGroup
+                android:id="@+id/rg_media"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <RadioButton
+                    android:id="@+id/rb_same"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/storage_media_same"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="?attr/appFg" />
+
+                <RadioButton
+                    android:id="@+id/rb_custom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/storage_media_custom"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="?attr/appFg" />
+            </RadioGroup>
+
+            <LinearLayout
+                android:id="@+id/ll_media_custom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp"
+                android:visibility="gone">
+
+                <EditText
+                    android:id="@+id/et_media_dir"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:hint="/storage/emulated/0/MusicMeta"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="?attr/appFg"
+                    android:textColorHint="?attr/appSub"
+                    android:singleLine="true"
+                    android:background="?attr/appPanel"
+                    android:padding="12dp" />
+
+                <Button
+                    android:id="@+id/btn_media_pick"
+                    style="@style/BigButton"
+                    android:layout_width="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/storage_choose_dir" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/storage_media_dir_hint"
+                android:textSize="@dimen/text_small"
+                android:textColor="?attr/appSub" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

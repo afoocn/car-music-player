@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?attr/appBg"
+    android:padding="@dimen/padding_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/BackButton"
+            android:layout_marginEnd="12dp"
+            android:text="@string/btn_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scan_title"
+            android:textSize="@dimen/text_big"
+            android:textStyle="bold"
+            android:textColor="?attr/appAccent" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/scan_dirs_hint"
+                android:textSize="@dimen/text_small"
+                android:textColor="?attr/appSub" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <EditText
+                    android:id="@+id/et_dir"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:hint="/storage/emulated/0/Music"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="?attr/appFg"
+                    android:textColorHint="?attr/appSub"
+                    android:singleLine="true"
+                    android:background="?attr/appPanel"
+                    android:padding="12dp" />
+
+                <Button
+                    android:id="@+id/btn_add_dir"
+                    style="@style/BigButton"
+                    android:layout_width="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/scan_add_dir" />
+            </LinearLayout>
+
+            <ListView
+                android:id="@+id/lv_dirs"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginTop="8dp"
+                android:background="?attr/appPanel"
+                android:cacheColorHint="?attr/appBg" />
+
+            <CheckBox
+                android:id="@+id/cb_scan_all"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/scan_all"
+                android:textSize="@dimen/text_normal"
+                android:textColor="?attr/appFg" />
+
+            <CheckBox
+                android:id="@+id/cb_exclude"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/scan_exclude_short"
+                android:textSize="@dimen/text_normal"
+                android:textColor="?attr/appFg" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/scan_min_duration"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="?attr/appFg" />
+
+                <EditText
+                    android:id="@+id/et_min"
+                    android:layout_width="90dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="12dp"
+                    android:inputType="number"
+                    android:text="30"
+                    android:textSize="@dimen/text_normal"
+                    android:textColor="?attr/appFg"
+                    android:background="?attr/appPanel"
+                    android:padding="12dp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_scan"
+                style="@style/BigButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="18dp"
+                android:text="@string/scan_start" />
+
+            <TextView
+                android:id="@+id/tv_scan_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:textSize="@dimen/text_normal"
+                android:textColor="?attr/appSub" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
